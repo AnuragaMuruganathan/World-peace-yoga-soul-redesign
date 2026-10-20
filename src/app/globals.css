@@ -1,26 +1,229 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-barlow), "Barlow Condensed", system-ui, sans-serif;
+
+  /* Original WPYS palette */
+  --color-teal: #159aa3;
+  --color-teal-deep: #0e7178;
+  --color-teal-ink: #0b3a3e;
+  --color-teal-night: #072a2d;
+  --color-teal-mist: #e6f4f5;
+  --color-pink: #ea447b;
+  --color-pink-deep: #c92a62;
+  --color-crimson: #b80118;
+  --color-surface: #f5f8f9;
+  --color-sand: #f7f3ec;
+  --color-ink: #212529;
+  --color-muted: #55606a;
+  --color-line: #dfe7e9;
+  /* Light teal for small text/icons on dark surfaces (>= 4.5:1 on teal-night/ink) */
+  --color-teal-light: #3fc0c8;
+  /* Review stars */
+  --color-star: #f5a623;
+
+  --shadow-card: 0 1px 2px rgb(7 42 45 / 0.06), 0 8px 24px -12px rgb(7 42 45 / 0.18);
+  --shadow-pop: 0 2px 6px rgb(7 42 45 / 0.08), 0 24px 48px -16px rgb(7 42 45 / 0.32);
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--color-teal);
+  color: #fff;
+}
+
+:focus-visible {
+  /* Two-tone ring: visible on white, teal, pink and dark surfaces alike */
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--color-teal-night);
+}
+/* Programmatic focus targets (skip-link destination) need no ring */
+[tabindex="-1"]:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+a,
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 768px) {
+    .container-x {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Vertical rhythm: use only these two */
+  .section {
+    padding-block: 3.5rem; /* 56px */
+  }
+  .section-tight {
+    padding-block: 2.5rem; /* 40px */
+  }
+  @media (min-width: 1024px) {
+    .section {
+      padding-block: 5rem; /* 80px */
+    }
+    .section-tight {
+      padding-block: 3.5rem; /* 56px */
+    }
+  }
+
+  .h-display {
+    font-size: clamp(2.6rem, 6.2vw, 5.6rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 0.92;
+  }
+  .h-section {
+    font-size: clamp(2.1rem, 4vw, 3.4rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 0.98;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.7rem 1.6rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition:
+      background-color 0.25s var(--ease-soft),
+      color 0.25s var(--ease-soft),
+      transform 0.25s var(--ease-soft),
+      box-shadow 0.25s var(--ease-soft);
+    cursor: pointer;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-pink {
+    background: var(--color-pink-deep);
+    color: #fff;
+    box-shadow: 0 10px 30px -12px rgb(201 42 98 / 0.7);
+  }
+  .btn-pink:hover {
+    background: #b0204f;
+  }
+  .btn-teal {
+    background: var(--color-teal-deep);
+    color: #fff;
+  }
+  .btn-teal:hover {
+    background: var(--color-teal-ink);
+  }
+  .btn-ghost-light {
+    color: #fff;
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.55);
+  }
+  .btn-ghost-light:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+  .btn-ghost {
+    color: var(--color-teal-deep);
+    box-shadow: inset 0 0 0 1.5px var(--color-teal);
+  }
+  .btn-ghost:hover {
+    background: var(--color-teal-mist);
+  }
+
+  /* Variation 2: square-edged editorial system */
+  .btn-sq {
+    border-radius: 0;
+  }
+  .h-giant {
+    font-size: clamp(6.5rem, 24vw, 22rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 0.78;
+    letter-spacing: -0.02em;
+  }
+  .marquee-track {
+    animation: marquee 38s linear infinite;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Fades the right edge of a horizontal scroller to hint at more content */
+  .edge-fade {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

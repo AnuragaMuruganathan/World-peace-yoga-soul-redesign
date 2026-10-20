@@ -1,0 +1,6 @@
+# Kept locally, never uploaded to Vercel
+_offline-assets
+.next
+node_modules
+*.tsbuildinfo
+*.log

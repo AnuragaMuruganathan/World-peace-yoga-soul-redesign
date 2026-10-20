@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local-only assets (PDFs are served from the live site)
 /_offline-assets
+
+.vercel
+.env*
